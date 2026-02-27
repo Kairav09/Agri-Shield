@@ -85,5 +85,3 @@ Navigate to `http://localhost:5000` in your web browser.
 ```
 
 ---
-
-_Built with ❤️ during the 24hr Hackathon._
