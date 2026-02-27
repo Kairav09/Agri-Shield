@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgriShield Enterprise — Autonomous Insurance Platform</title>
+    <meta
+      name="description"
+      content="AI-powered autonomous crop insurance payout agent monitoring weather data via high-frequency satellite feeds."
+    />
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:ital,wght@0,400..800;1,400..800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- FontAwesome (Icons) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body class="loading-state">
+    <!-- Global Loader (Init) -->
+    <div id="global-loader" class="global-loader">
+      <div class="spinner">
+        <div class="double-bounce1"></div>
+        <div class="double-bounce2"></div>
+      </div>
+      <p>Initializing AgriShield Engine...</p>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <nav class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-name">AgriShield</h1>
+            <span class="brand-tag">Enterprise Edition v2.0</span>
+          </div>
+        </div>
+
+        <!-- Tab Navigation Core -->
+        <div class="tab-nav-wrapper">
+          <div class="tab-nav" id="tab-nav">
+            <button class="tab-btn active" data-tab="overview">
+              <i class="fa-solid fa-grid-2"></i> Dashboard
+            </button>
+            <button class="tab-btn" data-tab="monitoring">
+              <i class="fa-solid fa-satellite-dish"></i> Live Feeds
+            </button>
+            <button class="tab-btn" data-tab="analytics">
+              <i class="fa-solid fa-chart-line"></i> Analytics
+            </button>
+            <button class="tab-btn" data-tab="payouts">
+              <i class="fa-solid fa-file-invoice-dollar"></i> Ledger
+            </button>
+            <button class="tab-btn" data-tab="settings">
+              <i class="fa-solid fa-gear"></i> System Config
+            </button>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div
+            class="agent-chip"
+            title="Agent is currently monitoring satellite feeds"
+          >
+            <span class="pulse-dot"></span>
+            <span id="agent-status-text">System Online</span>
+          </div>
+
+          <div class="dropdown-container">
+            <button
+              class="icon-btn"
+              id="notifications-toggle"
+              title="System Alerts"
+            >
+              <i class="fa-regular fa-bell"></i>
+              <span class="notification-badge" id="alert-badge">0</span>
+            </button>
+            <div class="dropdown-menu" id="notifications-dropdown">
+              <div class="dropdown-header">System Alerts</div>
+              <div class="dropdown-body scroll-area-sm" id="alerts-list">
+                <div class="empty-state-sm">No new alerts</div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="icon-btn"
+            id="theme-toggle"
+            title="Toggle Dark/Light Mode"
+          >
+            <i class="fa-solid fa-moon" id="theme-icon"></i>
+          </button>
+
+          <div class="user-profile">
+            <img
+              src="https://ui-avatars.com/api/?name=Admin+User&background=003E29&color=fff"
+              alt="Admin"
+              class="avatar"
+            />
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="main-container">
+      <!-- ================================================================ -->
+      <!-- TAB: OVERVIEW -->
+      <!-- ================================================================ -->
+      <div class="tab-content active" id="tab-overview">
+        <!-- Hero Banner -->
+        <section class="hero-banner animate-up delay-1">
+          <div class="hero-text">
+            <span class="hero-eyebrow"
+              ><i class="fa-solid fa-bolt text-leaf"></i> Real-Time Autonomous
+              Engine</span
+            >
+            <h2>Protecting Farmers.<br />Zero Manual Claims.</h2>
+            <p>
+              Our distributed AI network processes satellite multi-spectral
+              imaging and ground sensor telemetry across 5 critical agricultural
+              zones. Smart contracts execute disbursements instantly upon
+              threshold breach.
+            </p>
+
+            <div class="hero-tags mt-lg">
+              <span class="tag"
+                ><i class="fa-solid fa-check-circle"></i> ISO 27001
+                Certified</span
+              >
+              <span class="tag"
+                ><i class="fa-solid fa-satellite"></i> 30s Refresh Rate</span
+              >
+              <span class="tag"
+                ><i class="fa-solid fa-microchip"></i> Neural Core v4</span
+              >
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-metric-stack">
+              <div class="hero-metric primary">
+                <span class="hm-value" id="hero-total">₹0</span>
+                <span class="hm-label">Total Volume Disbursed</span>
+                <div class="hm-trend positive">
+                  <i class="fa-solid fa-arrow-trend-up"></i> Live tracking
+                </div>
+              </div>
+              <div class="hero-metric secondary">
+                <span class="hm-value" id="hero-farmers">0</span>
+                <span class="hm-label">Active Policies Protected</span>
+                <div class="hm-progress">
+                  <div class="hm-progress-bar" style="width: 100%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Major Stats Grid -->
+        <section class="stats-grid animate-up delay-2">
+          <div class="stat-card">
+            <div class="stat-card-icon icon-green">
+              <i class="fa-solid fa-indian-rupee-sign"></i>
+            </div>
+            <div class="stat-card-body">
+              <span class="stat-card-label">Total Disbursed</span>
+              <span class="stat-card-value counter" id="stat-total-payouts"
+                >0</span
+              >
+              <span class="stat-card-sub"
+                ><span class="text-success"
+                  ><i class="fa-solid fa-caret-up"></i> Active</span
+                >
+                Current cycle</span
+              >
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon icon-blue">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div class="stat-card-body">
+              <span class="stat-card-label">Farmers Compensated</span>
+              <span class="stat-card-value counter" id="stat-farmers-paid"
+                >0</span
+              >
+              <span class="stat-card-sub">Out of 50 total policies</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon icon-purple">
+              <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <div class="stat-card-body">
+              <span class="stat-card-label">Regions Monitored</span>
+              <span class="stat-card-value counter" id="stat-regions">5</span>
+              <span class="stat-card-sub">Coverage: 140,000 Hectares</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon icon-amber">
+              <i class="fa-solid fa-tower-cell"></i>
+            </div>
+            <div class="stat-card-body">
+              <span class="stat-card-label">Alerts Dispatched</span>
+              <span class="stat-card-value counter" id="stat-notifications"
+                >0</span
+              >
+              <span class="stat-card-sub">SMS & Email confirmations</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Complex Grid: Actions, Diagnostics, Mini-Chart -->
+        <section class="complex-grid animate-up delay-3">
+          <!-- Simulation Control Center -->
+          <div class="panel col-span-1">
+            <div class="panel-head">
+              <h3>
+                <i class="fa-solid fa-flask"></i> Simulation Control Center
+              </h3>
+              <div class="panel-head-actions">
+                <span class="badge badge-warning">Environment: Demo</span>
+              </div>
+            </div>
+            <div class="panel-body action-panel">
+              <div class="action-desc">
+                Select a region to bypass standard telemetry and force critical
+                drought parameters. This instantly tests the entire smart
+                contract execution and notification pipeline.
+              </div>
+
+              <div class="form-group custom-select-wrapper mt-md">
+                <label for="demo-region-select">Target Telemetry Zone</label>
+                <select id="demo-region-select" class="form-control select-lg">
+                  <option value="North Block">
+                    North Block (High Altitude)
+                  </option>
+                  <option value="South Valley">
+                    South Valley (River Basin)
+                  </option>
+                  <option value="East Plains">East Plains (Arid Zone)</option>
+                  <option value="West Highlands">
+                    West Highlands (Terraced)
+                  </option>
+                  <option value="Central Basin">Central Basin (Core)</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-icon"></i>
+              </div>
+
+              <div class="action-buttons mt-lg">
+                <button
+                  id="btn-force-drought"
+                  class="btn btn-danger-gradient btn-lg w-full shadow-lg"
+                >
+                  <i class="fa-solid fa-triangle-exclamation"></i> Force Severe
+                  Drought Event
+                </button>
+              </div>
+
+              <div class="action-buttons mt-sm">
+                <button
+                  id="btn-trigger-normal"
+                  class="btn btn-outline btn-block"
+                >
+                  <i class="fa-solid fa-rotate"></i> Force Standard Polling
+                  Cycle
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live System Activity -->
+          <div class="panel col-span-1">
+            <div class="panel-head">
+              <h3><i class="fa-solid fa-terminal"></i> Core Event Stream</h3>
+              <button class="btn-text-sm" id="clear-activity">Clear Log</button>
+            </div>
+            <div class="panel-body">
+              <div class="terminal-container">
+                <div class="terminal-header">
+                  <div class="mac-btns">
+                    <span class="red"></span><span class="yellow"></span
+                    ><span class="green"></span>
+                  </div>
+                  <div class="terminal-title">agrishield@node-01:~</div>
+                </div>
+                <div class="terminal-body scroll-area" id="activity-feed">
+                  <div class="empty-state-sm text-faint">
+                    <i class="fa-solid fa-wave-square"></i> Waiting for
+                    events...
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mini Trend Chart -->
+          <div class="panel col-span-1">
+            <div class="panel-head">
+              <h3>
+                <i class="fa-solid fa-chart-area"></i> Disbursement Velocity
+              </h3>
+            </div>
+            <div class="panel-body flex-center">
+              <div class="chart-container-sm">
+                <canvas id="miniTrendChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- TAB: MONITORING (LIVE FEEDS) -->
+      <!-- ================================================================ -->
+      <div class="tab-content" id="tab-monitoring">
+        <section class="section-header">
+          <div class="sh-text">
+            <h2>
+              <i class="fa-solid fa-satellite text-forest"></i> Satellite &
+              Sensor Telemetry
+            </h2>
+            <p>
+              Live environmental data from multi-spectral satellites and IoT
+              soil sensors. Polling every 30s.
+            </p>
+          </div>
+          <div class="sh-actions">
+            <span class="last-sync" id="last-sync-time"
+              >Last sync: Just now</span
+            >
+            <button id="refresh-weather" class="btn btn-outline">
+              <i class="fa-solid fa-rotate"></i> Poll Now
+            </button>
+          </div>
+        </section>
+
+        <!-- Advanced Region Cards (Grids) -->
+        <section class="region-cards-advanced" id="region-cards">
+          <!-- Populated by JS -->
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </section>
+
+        <!-- Advanced Table -->
+        <div class="panel mt-xl">
+          <div class="panel-head">
+            <h3><i class="fa-solid fa-table"></i> Raw Telemetry Feed</h3>
+            <div class="search-box">
+              <i class="fa-solid fa-search"></i>
+              <input
+                type="text"
+                id="search-monitoring"
+                placeholder="Filter regions..."
+              />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="weather-table">
+              <thead>
+                <tr>
+                  <th>Zone ID</th>
+                  <th>
+                    Rainfall (mm) <i class="fa-solid fa-sort sort-icon"></i>
+                  </th>
+                  <th>
+                    Air Temp (°C) <i class="fa-solid fa-sort sort-icon"></i>
+                  </th>
+                  <th>
+                    Soil Moisture <i class="fa-solid fa-sort sort-icon"></i>
+                  </th>
+                  <th>NDVI Index <i class="fa-solid fa-sort sort-icon"></i></th>
+                  <th>Contract Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- TAB: ANALYTICS -->
+      <!-- ================================================================ -->
+      <div class="tab-content" id="tab-analytics">
+        <section class="section-header">
+          <div class="sh-text">
+            <h2>
+              <i class="fa-solid fa-chart-pie text-forest"></i> System Analytics
+              Hub
+            </h2>
+            <p>
+              Visualizing long-term trends, financial ledgers, and environmental
+              degradation maps.
+            </p>
+          </div>
+        </section>
+
+        <div class="analytics-grid">
+          <!-- Large Line Chart for Payouts over time -->
+          <div class="panel col-span-2">
+            <div class="panel-head">
+              <h3>
+                <i class="fa-solid fa-chart-line"></i> Cumulative Disbursements
+                (INR)
+              </h3>
+              <div class="filter-group">
+                <button class="filter-btn active">Today</button>
+                <button class="filter-btn">7D</button>
+                <button class="filter-btn">30D</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="chart-container-lg">
+                <canvas id="mainLineChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Radar Chart for Environmental Health -->
+          <div class="panel col-span-1">
+            <div class="panel-head">
+              <h3>
+                <i class="fa-solid fa-virus-covid"></i> Regional Stress Index
+                (Radar)
+              </h3>
+            </div>
+            <div class="panel-body flex-center">
+              <div class="chart-container-md">
+                <canvas id="radarChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pie Chart for Crop Types -->
+          <div class="panel col-span-1">
+            <div class="panel-head">
+              <h3>
+                <i class="fa-solid fa-wheat-awn"></i> Protected Crops
+                Distribution
+              </h3>
+            </div>
+            <div class="panel-body flex-center">
+              <div class="chart-container-md">
+                <canvas id="doughnutChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Financial Summary -->
+          <div class="panel col-span-2 financial-summary">
+            <div class="fin-stat">
+              <span class="fin-label">Total Reserve Fund</span>
+              <span class="fin-value text-forest">₹10,00,00,000</span>
+            </div>
+            <div class="fin-stat">
+              <span class="fin-label">Total Claims Paid</span>
+              <span class="fin-value text-danger" id="fin-claims-paid">₹0</span>
+            </div>
+            <div class="fin-stat">
+              <span class="fin-label">Remaining Reserve</span>
+              <span class="fin-value" id="fin-reserve-left">₹10,00,00,000</span>
+            </div>
+            <div class="fin-stat">
+              <span class="fin-label">Solvency Ratio</span>
+              <span class="fin-value text-blue" id="fin-ratio">100%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- TAB: PAYOUTS (LEDGER) -->
+      <!-- ================================================================ -->
+      <div class="tab-content" id="tab-payouts">
+        <section class="section-header">
+          <div class="sh-text">
+            <h2>
+              <i class="fa-solid fa-file-invoice-dollar text-forest"></i>
+              Immutable Ledger
+            </h2>
+            <p>
+              Cryptographically secure log of all executed smart contract
+              disbursements.
+            </p>
+          </div>
+          <button class="btn btn-outline" id="export-csv">
+            <i class="fa-solid fa-download"></i> Export CSV
+          </button>
+        </section>
+
+        <div class="panel">
+          <div class="panel-head flex-between">
+            <h3><i class="fa-solid fa-list-check"></i> Transaction Records</h3>
+            <div class="search-box">
+              <i class="fa-solid fa-search"></i>
+              <input
+                type="text"
+                id="search-ledger"
+                placeholder="Search TxID or Farmer..."
+              />
+            </div>
+          </div>
+          <div class="table-wrap custom-scrollbar">
+            <table class="data-table" id="payout-table">
+              <thead>
+                <tr>
+                  <th>Txn Hash / ID</th>
+                  <th>Timestamp</th>
+                  <th>Beneficiary</th>
+                  <th>Zone</th>
+                  <th>Insured Asset</th>
+                  <th class="text-right">Settlement (₹)</th>
+                  <th>Blockchain State</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated JS -->
+              </tbody>
+            </table>
+          </div>
+          <div class="panel-footer pagination">
+            <span class="page-info"
+              >Showing <span id="page-count">0</span> records</span
+            >
+            <div class="page-controls">
+              <button class="btn-icon" disabled>
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <span class="page-current">1</span>
+              <button class="btn-icon" disabled>
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel mt-xl">
+          <div class="panel-head">
+            <h3>
+              <i class="fa-solid fa-comment-sms"></i> Communication Output Log
+              (Farmer Notifications)
+            </h3>
+          </div>
+          <div
+            class="panel-body custom-scrollbar"
+            id="notification-log"
+            style="max-height: 400px; overflow-y: auto"
+          >
+            <div class="empty-state">
+              <i class="fa-solid fa-satellite-dish"></i>
+              <p>Awaiting notification events.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- TAB: SETTINGS -->
+      <!-- ================================================================ -->
+      <div class="tab-content" id="tab-settings">
+        <section class="section-header">
+          <div class="sh-text">
+            <h2>
+              <i class="fa-solid fa-sliders text-forest"></i> System
+              Configuration
+            </h2>
+            <p>
+              Manage smart contract parameters, API endpoints, and notification
+              protocols.
+            </p>
+          </div>
+        </section>
+
+        <div class="settings-grid-complex">
+          <!-- Left Column: Forms -->
+          <div class="settings-col">
+            <div class="panel border-top-primary">
+              <div class="panel-head">
+                <h3>
+                  <i class="fa-solid fa-file-contract"></i> Smart Contract
+                  Thresholds
+                </h3>
+              </div>
+              <div class="panel-body">
+                <p class="text-muted text-sm mb-lg">
+                  Define the parametric triggers. When cumulative stress points
+                  exceed 75/100 across these 4 metrics, the contract executes
+                  autonomously.
+                </p>
+
+                <form id="threshold-form">
+                  <div class="form-group-flex">
+                    <div class="fg-info">
+                      <label for="th-rain">Precipitation Minimum (mm)</label>
+                      <span class="help-text"
+                        >Triggers if rainfall falls below this daily
+                        average</span
+                      >
+                    </div>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-cloud-rain"></i>
+                      <input
+                        type="number"
+                        id="th-rain"
+                        required
+                        step="0.1"
+                        class="form-control text-right"
+                      />
+                    </div>
+                  </div>
+                  <hr class="divider" />
+
+                  <div class="form-group-flex">
+                    <div class="fg-info">
+                      <label for="th-temp">Thermal Maximum (°C)</label>
+                      <span class="help-text"
+                        >Triggers if heat index exceeds this constant</span
+                      >
+                    </div>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-temperature-arrow-up"></i>
+                      <input
+                        type="number"
+                        id="th-temp"
+                        required
+                        step="0.1"
+                        class="form-control text-right"
+                      />
+                    </div>
+                  </div>
+                  <hr class="divider" />
+
+                  <div class="form-group-flex">
+                    <div class="fg-info">
+                      <label for="th-soil">VWC Soil Moisture (%)</label>
+                      <span class="help-text"
+                        >Volumetric Water Content absolute minimum</span
+                      >
+                    </div>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-droplet"></i>
+                      <input
+                        type="number"
+                        id="th-soil"
+                        required
+                        step="0.1"
+                        class="form-control text-right"
+                      />
+                    </div>
+                  </div>
+                  <hr class="divider" />
+
+                  <div class="form-group-flex">
+                    <div class="fg-info">
+                      <label for="th-ndvi">NDVI Degradation Limit</label>
+                      <span class="help-text"
+                        >Normalized Difference Vegetation Index (0 to 1)</span
+                      >
+                    </div>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-leaf"></i>
+                      <input
+                        type="number"
+                        id="th-ndvi"
+                        required
+                        step="0.01"
+                        max="1"
+                        min="0"
+                        class="form-control text-right"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="mt-xl flex-end">
+                    <button
+                      type="button"
+                      class="btn btn-ghost mr-sm"
+                      id="btn-reset-thresh"
+                    >
+                      Reset Defaults
+                    </button>
+                    <button
+                      type="submit"
+                      class="btn btn-primary-gradient shadow-md"
+                    >
+                      <i class="fa-solid fa-shield-check"></i> Validate & Deploy
+                      Contract
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Notification Prefs -->
+            <div class="panel">
+              <div class="panel-head">
+                <h3><i class="fa-solid fa-bell"></i> Notification Protocols</h3>
+              </div>
+              <div class="panel-body">
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <span class="toggle-title">SMS Dispatch Gateway</span>
+                    <span class="toggle-desc"
+                      >Use Twilio SIP trunking to alert farmers</span
+                    >
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" checked />
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <span class="toggle-title">Email Ledger Backup</span>
+                    <span class="toggle-desc"
+                      >Forward daily transaction CSV to administrators</span
+                    >
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" checked />
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <span class="toggle-title">WebHook Triggers</span>
+                    <span class="toggle-desc"
+                      >Fire HTTP POST to external ERP systems</span
+                    >
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" />
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: System Status & Docs -->
+          <div class="settings-col">
+            <!-- System Diagnostics -->
+            <div class="panel system-diag">
+              <div class="panel-head">
+                <h3><i class="fa-solid fa-server"></i> System Diagnostics</h3>
+              </div>
+              <div class="panel-body">
+                <ul class="diag-list">
+                  <li>
+                    <span class="diag-label">Core Polling Engine</span>
+                    <span class="badge badge-success"
+                      ><i class="fa-solid fa-circle-check"></i> Online</span
+                    >
+                  </li>
+                  <li>
+                    <span class="diag-label">Database Connection</span>
+                    <span class="badge badge-success"
+                      ><i class="fa-solid fa-database"></i> 12ms ping</span
+                    >
+                  </li>
+                  <li>
+                    <span class="diag-label">Satellite Feed API</span>
+                    <span class="badge badge-warning"
+                      ><i class="fa-solid fa-satellite"></i> Mock Mode</span
+                    >
+                  </li>
+                  <li>
+                    <span class="diag-label">Payment Gateway</span>
+                    <span class="badge badge-success"
+                      ><i class="fa-solid fa-building-columns"></i> Routed</span
+                    >
+                  </li>
+                </ul>
+
+                <div class="progress-block mt-lg">
+                  <div class="pb-header">
+                    <span>Server Memory Load</span>
+                    <span id="mem-load-text">24%</span>
+                  </div>
+                  <div class="progress-bg">
+                    <div class="progress-fill leaf" style="width: 24%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h3>
+                  <i class="fa-solid fa-book-open"></i> Architecture
+                  Documentation
+                </h3>
+              </div>
+              <div class="panel-body how-it-works-modern">
+                <div class="doc-step">
+                  <div class="ds-icon">
+                    <i class="fa-solid fa-satellite-dish"></i>
+                  </div>
+                  <div class="ds-text">
+                    <h4>Phase 1: Multi-Vector Ingestion</h4>
+                    <p>
+                      Continuous pipeline aggregating NOAA satellite imagery and
+                      regional ground-sensor arrays every 30 seconds.
+                    </p>
+                  </div>
+                </div>
+                <div class="doc-step">
+                  <div class="ds-icon">
+                    <i class="fa-solid fa-microchip"></i>
+                  </div>
+                  <div class="ds-text">
+                    <h4>Phase 2: Algorithmic Evaluation</h4>
+                    <p>
+                      Data is parsed through a 4-vector matrix (Rainfall, Temp,
+                      Moisture, NDVI). Weighted scoring generates a composite
+                      Drought Index.
+                    </p>
+                  </div>
+                </div>
+                <div class="doc-step">
+                  <div class="ds-icon">
+                    <i class="fa-brands fa-ethereum"></i>
+                  </div>
+                  <div class="ds-text">
+                    <h4>Phase 3: Smart Contract Execution</h4>
+                    <p>
+                      If the composite index > 75, policy subroutines fetch
+                      affected farmer manifests and bypass underwriters for
+                      instant fiat settlement via API.
+                    </p>
+                  </div>
+                </div>
+                <div class="doc-step">
+                  <div class="ds-icon">
+                    <i class="fa-solid fa-tower-broadcast"></i>
+                  </div>
+                  <div class="ds-text">
+                    <h4>Phase 4: Multi-channel Alerting</h4>
+                    <p>
+                      Synchronous SMS generation pushes transaction receipts to
+                      farmer handsets while appending to the immutable ledger.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Detailed Region Info Modal -->
+    <div class="modal-overlay" id="region-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modal-region-title">Region Details</h3>
+          <button class="modal-close" id="modal-close">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="modal-body custom-scrollbar">
+          <div class="modal-grid">
+            <div class="mg-stat box">
+              <span class="mg-label">Insured Farmers</span>
+              <span class="mg-val text-blue" id="modal-farmers">0</span>
+            </div>
+            <div class="mg-stat box">
+              <span class="mg-label">Total Risk Exposure</span>
+              <span class="mg-val text-danger" id="modal-risk">₹0</span>
+            </div>
+          </div>
+
+          <h4 class="mt-lg mb-md">Current Parametric Status</h4>
+          <div class="progress-block mb-md">
+            <div class="pb-header">
+              <span>Rainfall Deficit</span>
+              <span id="modal-rain-val"></span>
+            </div>
+            <div class="progress-bg">
+              <div class="progress-fill blue" id="modal-rain-bar"></div>
+            </div>
+          </div>
+          <div class="progress-block mb-md">
+            <div class="pb-header">
+              <span>Thermal Stress</span>
+              <span id="modal-temp-val"></span>
+            </div>
+            <div class="progress-bg">
+              <div class="progress-fill red" id="modal-temp-bar"></div>
+            </div>
+          </div>
+          <div class="progress-block mb-md">
+            <div class="pb-header">
+              <span>Soil Depletion</span>
+              <span id="modal-soil-val"></span>
+            </div>
+            <div class="progress-bg">
+              <div class="progress-fill amber" id="modal-soil-bar"></div>
+            </div>
+          </div>
+
+          <div class="flex-center mt-xl">
+            <button
+              class="btn btn-primary-gradient w-full"
+              id="btn-modal-force"
+            >
+              Force Payout for this Region
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container"></div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="/static/js/dashboard.js"></script>
+  </body>
+</html>
